@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+  color: #ff69b4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.container {
+  background: #fff0f5;
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 0 20px rgba(255,105,180,0.3);
+  max-width: 400px;
+  width: 100%;
+  transition: all 0.5s ease;
+  opacity: 0;
+  border: 2px solid #ffb6c1;
+  animation: pulseBorder 3s infinite;
+  position: relative;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,105,180,0.3); }
+  50% { box-shadow: 0 0 30px rgba(255,105,180,0.5); }
+}
+
+.container.show { opacity: 1; }
+
+h1, h2 {
+  margin-bottom: 20px;
+  font-family: 'Pacifico', cursive;
+}
+
+h2 span.love {
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+  color: #ff1493;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+button {
+  background: #ffb6c1;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  margin: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ff69b4;
+}
+
+button:hover::after {
+  content: "✨";
+  position: absolute;
+  top: -5px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  animation: sparkle 0.5s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity: 1; transform: translate(-50%,0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-20px) scale(0.5); }
+}
+
+.heart {
+  color: #ff69b4;
+  font-size: 24px;
+  margin: 5px;
+  position: absolute;
+  animation: floatUp 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+}
+
+.hidden { display: none; }
+
+.red-message {
+  color: red;
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* floating background hearts */
+.bg-heart {
+  position: absolute;
+  font-size: 20px;
+  color: rgba(255,105,180,0.3);
+  animation: floatBG 10s linear infinite;
+}
+
+@keyframes floatBG {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <h2>Hint - For how many months we have been together</h2>
+  <button onclick="checkPin(1)">1</button>
+  <button onclick="checkPin(2)">2</button>
+  <button onclick="checkPin(3)">3</button>
+</div>
+
+<script>
+const steps = [
+  { text: "Are you ready to read a whole Essay about how much I love you?", buttons: ["Yes","Yes"] },
+  { text: "I normally don’t really do gifts for smol anniversaries like diz, but we’ve been together for a month now, and you already said that 1 week of being together was an anniversary for you, so I decided to make this for you.", buttons: ["Continue"] },
+  { text: "I love you so much. Even though we’re far apart, you make me feel so close to you. You make me feel like the luckiest person in the world.", buttons: ["Continue"] },
+  { text: "I don’t know how I pulled you, but I'm not complaining. You’re the sweetest boy I've ever met, and I wouldn’t change a thing about you. I love you the way you are.", buttons: ["Continue"] },
+  { text: "I think about you all the time. You’re constantly on my mind, and it’s crazy how someone I’ve only been with for a month can already feel like such a huge part of my life. I don’t ever wanna lose you. You mean so much to me, more than I can even put into words. More than any words in a dictionary could ever say.", buttons: ["Continue"] },
+  { text: "Thank you for being you, for making me so happy, and for letting me love you. I can’t wait to see where this goes, because I already know that whatever happens, I never want to let you go.", buttons: ["Continue"] },
+  { text: "I promise that I will always be there for you. If you ever feel sad, tell me. I'll be there for you. Always. I won’t ever judge or belittle you, I love you no matter your mood or situation.", buttons: ["Continue"] },
+  { text: "Even though the distance is hard, it’s nothing compared to how much I love you. Every day we’re apart just makes me look forward to the day we finally get to be together even more. I hope you know that you’re my favorite person.", buttons: ["Continue"] },
+  { text: "I <span class='love'>love you</span> so much", buttons: ["I love you too","I love you more"], special: true },
+  { text: "YIPPEEEEEEEE :D", buttons: [] }
+];
+
+let currentStep = 0;
+const container = document.getElementById("container");
+
+function checkPin(pin) {
+  if(pin===1) nextStep();
+  else container.innerHTML="<h2>Try again ❤️</h2>";
+}
+
+function nextStep() {
+  if(currentStep >= steps.length) return;
+  const step = steps[currentStep];
+  container.classList.remove("show");
+  setTimeout(()=>{
+    let html = `<h2>${step.text}</h2>`;
+    if(step.buttons.length > 0){
+      step.buttons.forEach(btn=>{
+        html += `<button onclick="handleButton('${btn}', ${step.special ? 'true' : 'false'}, event)">${btn}</button>`;
+      });
+    }
+    container.innerHTML = html;
+    container.classList.add("show");
+    currentStep++;
+  },300);
+}
+
+function handleButton(btnText, special, e){
+  createFlyingHearts(e);
+  if(special){
+    if(btnText==="I love you more"){
+      const redMessage=document.createElement("div");
+      redMessage.className="red-message";
+      redMessage.innerHTML="No, I love you more ❤️";
+      container.appendChild(redMessage);
+    } else nextStep();
+  } else nextStep();
+}
+
+function createFlyingHearts(e){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=e.clientX-15+"px";
+  heart.style.top=e.clientY-15+"px";
+  heart.innerText="❤️";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),2000);
+}
+
+// Floating background hearts
+for(let i=0;i<15;i++){
+  const bgHeart=document.createElement("div");
+  bgHeart.className="bg-heart";
+  bgHeart.style.left=Math.random()*100+"vw";
+  bgHeart.style.fontSize=10+Math.random()*20+"px";
+  bgHeart.style.animationDuration=5+Math.random()*10+"s";
+  bgHeart.innerText="❤️";
+  document.body.appendChild(bgHeart);
+}
+
+container.classList.add("show");
+</script>
+</body>
+</html>
